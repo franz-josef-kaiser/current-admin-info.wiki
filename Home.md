@@ -1,0 +1,1 @@
+Welcome to the current-admin-info wiki!
