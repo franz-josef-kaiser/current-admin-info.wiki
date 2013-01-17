@@ -1,1 +1,1 @@
-Welcome to the current-admin-info wiki!
+Want to write a child plugin? We got [a guide for you](https://github.com/franz-josef-kaiser/current-admin-info/wiki/Extending-with-child-plugins) :)
