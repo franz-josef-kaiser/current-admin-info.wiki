@@ -1,43 +1,45 @@
 It's pretty easy, as you can read in the brief guide below.
 
-Write a normal plugin (or mu-plugin) with a plugin header and a class.
-Then write a simple class that extends the `current_screen_data` class and it hook into `plugins_loaded`.
-Your class needs only two methods:
+Write a normal plugin with a plugin header.
+Then write a simple class that extends the `WCM\CurrentAdminInfo\AbstractScreenData` class.
+Hook that with a callback into `plugins_loaded`. There will automatically be a new tab added
+to the help screen tabs that is named like your class.
 
-* a static `init()` method
-* and a method that that is named `collect()` and does exactly that to your data for the output
-* you can optionally add a third method named `markup()` if you don't want a list. It has one argument that is your collected data.
+Your class needs only one method:
 
-Here's your new child plugins base:
+* Named `collect()` and does nothing than collecting data to output in your help tab
+* you can optionally add a second method named `markup()` if you don't want a list. It has one argument: your collected data.
+
+Here's an example. The `Bootstrap.php` main class:
 
 	<?php
 	/** Plugin Name: (WCM) CAI Extension */
-	defined( 'ABSPATH' ) OR exit;
-	
-	add_action( 'plugins_loaded', array( 'wcm_cai_extension', 'init' ), 20 );
-	final class wcm_cai_extension extends current_screen_data
+
+	add_action( 'plugins_loaded', function()
 	{
-		private static $instance;
-	
-		public static function init()
-		{
-			null === self :: $instance AND self :: $instance = new self;
-			return self :: $instance;
-		}
-	
-		// This method collects data
+		if ( ! is_admin() )
+			return;
+
+		$extension = new YourVendorName\YourExtension;
+		$extension->setup();
+	} );
+
+The actual class collecting and formatting data
+
+	<?php
+	namespace YourVendorName;
+
+	class YourExtension extends WCM\CurrentAdminInfo\AbstractScreenData;
+	{
 		public function collect()
 		{
-			if ( ! defined( 'WP_ADMIN' ) )
-				return;
-	
-			// Your logic goes here
+			// Your data collecting logic goes here
 		}
+
 		// This method is optional and formats your output
 		protected function markup( $set )
 		{
 			sort( $set );
-	
 			// Custom formatting goes here
 		}
 	}
