@@ -10,7 +10,9 @@ Your class needs only one method:
 * Named `collect()` and does nothing than collecting data to output in your help tab
 * you can optionally add a second method named `markup()` if you don't want a list. It has one argument: your collected data.
 
-Here's an example. The `Bootstrap.php` main class:
+---
+
+The same again, but as an example. The `Bootstrap.php` main class:
 
 	<?php
 	/** Plugin Name: (WCM) CAI Extension */
